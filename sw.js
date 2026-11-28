@@ -1,10 +1,13 @@
-const CACHE_NAME = "supraakash-wealth-tracker-v4-4-16-final";
+// SUPRAAKASH WEALTH TRACKER V4.6.24 — PWA update cache
+// Keep this service worker at the repository root.
+const CACHE_NAME = "supraakash-wealth-tracker-v4-6-24-final";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./icon-192.png",
-  "./icon-512.png"
+  "./icon-512.png",
+  "./icon-512-maskable.png"
 ];
 
 self.addEventListener("install", event => {
@@ -26,6 +29,7 @@ self.addEventListener("activate", event => {
 self.addEventListener("fetch", event => {
   const request = event.request;
   if (request.method !== "GET" || new URL(request.url).origin !== self.location.origin) return;
+
   event.respondWith(
     fetch(request)
       .then(response => {
@@ -35,8 +39,6 @@ self.addEventListener("fetch", event => {
         }
         return response;
       })
-      .catch(() => caches.match(request).then(cached =>
-        cached || (request.mode === "navigate" ? caches.match("./index.html") : Response.error())
-      ))
+      .catch(() => caches.match(request).then(cached => cached || (request.mode === "navigate" ? caches.match("./index.html") : Response.error())))
   );
 });
