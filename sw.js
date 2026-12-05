@@ -1,4 +1,4 @@
-const CACHE_NAME = "supraakash-wealth-tracker-v4-6-58-shell";
+const CACHE_NAME = "supraakash-wealth-tracker-v4-6-62-shell";
 const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-512.png"];
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
